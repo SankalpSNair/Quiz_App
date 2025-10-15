@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Quiz Application{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Quiz Master!</h1>
+            <p class="hero-subtitle">Test your knowledge with our interactive quiz application</p>
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Multiple Choice Questions</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Instant Scoring</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-trophy"></i>
+                    <span>Performance Tracking</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-info">
+        <div class="info-card">
+            <h2>About This Quiz</h2>
+            <ul class="info-list">
+                <li><i class="fas fa-check"></i> 5 randomly selected questions</li>
+                <li><i class="fas fa-check"></i> Multiple choice format</li>
+                <li><i class="fas fa-check"></i> Instant feedback and scoring</li>
+                <li><i class="fas fa-check"></i> Detailed answer review</li>
+                <li><i class="fas fa-check"></i> Topics: General Knowledge, Programming, Science</li>
+            </ul>
+        </div>
+
+        <div class="start-section">
+            <h2>Ready to Start?</h2>
+            <p>Click the button below to begin your quiz journey!</p>
+            <a href="{{ url_for('start_quiz') }}" class="start-btn">
+                <i class="fas fa-play"></i>
+                Start Quiz
+            </a>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <h3>How it works:</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Start Quiz</h4>
+                    <p>Click "Start Quiz" to begin with 5 random questions</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Answer Questions</h4>
+                    <p>Select your answer for each multiple choice question</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>View Results</h4>
+                    <p>See your score, grade, and detailed answer review</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

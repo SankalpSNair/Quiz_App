@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Detailed Answers - Quiz Application{% endblock %}
+
+{% block content %}
+<div class="answers-container">
+    <nav class="breadcrumb">
+        <a href="{{ url_for('home') }}" class="breadcrumb-link">
+            <i class="fas fa-home"></i> Home
+        </a>
+        <span class="breadcrumb-separator">
+            <i class="fas fa-chevron-right"></i>
+        </span>
+        <span class="breadcrumb-link">
+            <i class="fas fa-question-circle"></i> Quiz
+        </span>
+        <span class="breadcrumb-separator">
+            <i class="fas fa-chevron-right"></i>
+        </span>
+        <span class="breadcrumb-link">
+            <i class="fas fa-chart-line"></i> Results
+        </span>
+        <span class="breadcrumb-separator">
+            <i class="fas fa-chevron-right"></i>
+        </span>
+        <span class="breadcrumb-current">
+            <i class="fas fa-eye"></i> Answers
+        </span>
+    </nav>
+
+    <div class="answers-header">
+        <h1 class="answers-title">Detailed Answer Review</h1>
+        <p class="answers-subtitle">Review your answers and learn from any mistakes</p>
+    </div>
+
+    <div class="answers-list">
+        {% for question in questions %}
+        {% set answer = answers[loop.index0] %}
+        <div class="answer-item {% if answer.is_correct %}correct{% else %}incorrect{% endif %}">
+            <div class="answer-header">
+                <div class="question-number">Question {{ loop.index }}</div>
+                <div class="answer-status">
+                    {% if answer.is_correct %}
+                        <i class="fas fa-check-circle"></i>
+                        <span>Correct</span>
+                    {% else %}
+                        <i class="fas fa-times-circle"></i>
+                        <span>Incorrect</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="question-text">{{ question.question }}</div>
+            
+            <div class="options-review">
+                {% for option in question.options %}
+                <div class="option-review {% if loop.index0 == answer.selected %}selected{% endif %} {% if loop.index0 == question.correct %}correct-answer{% endif %}">
+                    <div class="option-indicator">
+                        {% if loop.index0 == answer.selected and answer.is_correct %}
+                            <i class="fas fa-check"></i>
+                        {% elif loop.index0 == answer.selected and not answer.is_correct %}
+                            <i class="fas fa-times"></i>
+                        {% elif loop.index0 == question.correct %}
+                            <i class="fas fa-check"></i>
+                        {% endif %}
+                    </div>
+                    <span class="option-text">{{ option }}</span>
+                    {% if loop.index0 == answer.selected %}
+                        <span class="your-answer">Your Answer</span>
+                    {% endif %}
+                    {% if loop.index0 == question.correct %}
+                        <span class="correct-answer-label">Correct Answer</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="answers-actions">
+        <a href="{{ url_for('restart') }}" class="action-btn primary">
+            <i class="fas fa-redo"></i>
+            Take Quiz Again
+        </a>
+        <a href="{{ url_for('home') }}" class="action-btn secondary">
+            <i class="fas fa-home"></i>
+            Back to Home
+        </a>
+    </div>
+
+    <div class="learning-tips">
+        <h3>Learning Tips</h3>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <i class="fas fa-book"></i>
+                <h4>Review Mistakes</h4>
+                <p>Take time to understand why certain answers were incorrect</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-repeat"></i>
+                <h4>Practice Regularly</h4>
+                <p>Take the quiz multiple times to reinforce your learning</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-search"></i>
+                <h4>Research Topics</h4>
+                <p>Look up topics you're unsure about to expand your knowledge</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
